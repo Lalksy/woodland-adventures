@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Story Personalizer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10osphereGeometry;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .animal-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: capitalize;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        input::placeholder {
+            color: #999;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .clear-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .clear-btn:hover {
+            background: #e0e0e0;
+        }
+        
+        .preview {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .preview h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .preview-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            font-family: Georgia, serif;
+            font-size: 16px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌲 Your Family's Woodland Adventure 🌲</h1>
+            <p>Give names to the woodland characters and create your personalized story!</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-grid">
+                <div class="input-group">
+                    <div class="animal-icon">🦊</div>
+                    <label for="fox">Fox's Name</label>
+                    <input type="text" id="fox" placeholder="Enter a name for Fox">
+                </div>
+                
+                <div class="input-group">
+                    <div class="animal-icon">🐻</div>
+                    <label for="bear">Bear's Name</label>
+                    <input type="text" id="bear" placeholder="Enter a name for Bear">
+                </div>
+                
+                <div class="input-group">
+                    <div class="animal-icon">🦝</div>
+                    <label for="raccoon">Raccoon's Name</label>
+                    <input type="text" id="raccoon" placeholder="Enter a name for Raccoon">
+                </div>
+                
+                <div class="input-group">
+                    <div class="animal-icon">🐰</div>
+                    <label for="rabbit">Rabbit's Name</label>
+                    <input type="text" id="rabbit" placeholder="Enter a name for Rabbit">
+                </div>
+                
+                <div class="input-group">
+                    <div class="animal-icon">🦫</div>
+                    <label for="beaver">Beaver's Name</label>
+                    <input type="text" id="beaver" placeholder="Enter a name for Beaver">
+                </div>
+                
+                <div class="input-group">
+                    <div class="animal-icon">🐺</div>
+                    <label for="wolf">Wolf's Name</label>
+                    <input type="text" id="wolf" placeholder="Enter a name for Wolf">
+                </div>
+                
+                <div class="input-group">
+                    <div class="animal-icon">🐟</div>
+                    <label for="salmon">Salmon's Name</label>
+                    <input type="text" id="salmon" placeholder="Enter a name for Salmon">
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button class="generate-btn" onclick="generatePDF()">Generate PDF</button>
+                <button class="clear-btn" onclick="clearNames()">Clear All</button>
+            </div>
+            
+            <div class="preview" id="preview">
+                <h2>📖 Story Preview</h2>
+                <div class="preview-content" id="previewContent"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const originalStory = `# The Great Journey to the Spawning Grounds
+
+The autumn leaves crunched beneath their paws as an unlikely group of friends made their way through the dense forests of Washington State. Fox trotted ahead with her bushy tail held high, while Bear lumbered beside her, his massive frame surprisingly gentle. Behind them, Raccoon chattered excitedly about the adventure, his tiny hands gesturing wildly as Rabbit hopped alongside, ears twitching with nervous energy.
+
+"Are we there yet?" Beaver called from the back, his flat tail dragging through the fallen leaves. "My dam-building schedule is very precise, you know."
+
+Wolf padded silently at the rear, yellow eyes scanning the forest with protective vigilance. "Patience, friend," he rumbled in his deep voice. "The spawning grounds are sacred. We must approach with respect."
+
+They had traveled for days to reach this place—the legendary salmon runs of the Pacific Northwest, where their old friend Salmon had promised to show them one of nature's greatest spectacles. As they crested a hill, the sound of rushing water filled the air.
+
+"There!" Fox yipped, pointing her snout toward a crystal-clear stream below. The water seemed to shimmer and dance with flashes of silver and red.
+
+The group hurried down the slope, and there, in the shallow rapids, they saw hundreds of salmon fighting their way upstream. Their scales gleamed like jewels as they leaped and twisted against the current, driven by an ancient instinct to return home.
+
+"My friends!" called a familiar voice. Salmon emerged from the rushing water, her body scarred from the incredible journey from the ocean. "You made it!"
+
+"Salmon!" Rabbit bounced with excitement. "You look... different."
+
+Salmon's once-bright silver scales had transformed into deep crimson and green, her jaw curved into a fierce hook. "This is how we become during spawning season," she explained proudly. "We change to fulfill our purpose."
+
+Bear sat heavily beside the stream, mesmerized. "It's beautiful," he said softly. "All of you, swimming home."
+
+"But why?" Raccoon asked, his curiosity getting the better of him. "Why is it so important?"
+
+Salmon's eyes grew distant as she watched her fellow salmon continue their struggle upstream. "We carry the future," she said. "Our children will hatch in these same waters where we were born. It's the greatest gift we can give—life returning to where life began."
+
+Wolf nodded solemnly. "The circle continues."
+
+As the sun began to set behind the towering evergreens, painting the water gold and orange, the friends sat together on the rocky shore. They watched in reverent silence as the salmon continued their timeless dance, each fish a living testament to determination, sacrifice, and the power of home.
+
+"Thank you for showing us this," Fox whispered to Salmon.
+
+"Thank you for coming," Salmon replied. "Some journeys are meant to be shared."
+
+Beaver wiped a tear from his eye with his small paw. "I'll build my next dam with extra care," he promised. "For the salmon who need to pass through."
+
+As night fell over the Washington wilderness, the group of friends huddled together, listening to the eternal song of the spawning salmon. They had come seeking adventure, but they left with something far more precious—an understanding that every creature, no matter how different, was part of the same magnificent story of life flowing endlessly toward home.`;
+
+        function personalizeStory() {
+            let story = originalStory;
+            
+            const animals = ['fox', 'bear', 'raccoon', 'rabbit', 'beaver', 'wolf', 'salmon'];
+            
+            animals.forEach(animal => {
+                const nameInput = document.getElementById(animal);
+                const name = nameInput.value.trim();
+                
+                if (name) {
+                    // Create regex to match the capitalized animal name (character references)
+                    const capitalizedAnimal = animal.charAt(0).toUpperCase() + animal.slice(1);
+                    const regex = new RegExp(`\\b${capitalizedAnimal}\\b`, 'g');
+                    
+                    // Replace with "[Name] the [Animal]"
+                    story = story.replace(regex, `${name} the ${capitalizedAnimal}`);
+                }
+            });
+            
+            return story;
+        }
+        
+        function showPreview() {
+            const personalizedStory = personalizeStory();
+            const preview = document.getElementById('preview');
+            const previewContent = document.getElementById('previewContent');
+            
+            previewContent.textContent = personalizedStory;
+            preview.style.display = 'block';
+            preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function generatePDF() {
+            const personalizedStory = personalizeStory();
+            
+            // Show preview
+            showPreview();
+            
+            // Generate PDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+            
+            // Set font and margins
+            doc.setFont('helvetica');
+            const pageHeight = doc.internal.pageSize.height;
+            const pageWidth = doc.internal.pageSize.width;
+            const margins = {
+                top: 20,
+                bottom: 20,
+                left: 20,
+                right: 20
+            };
+            
+            // Add title
+            doc.setFontSize(18);
+            doc.setFont('helvetica', 'bold');
+            doc.text('The Great Journey to the Spawning Grounds', pageWidth / 2, margins.top, { align: 'center' });
+            
+            // Add story content
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            
+            // Remove the title from the story for PDF content
+            const storyContent = personalizedStory.replace('# The Great Journey to the Spawning Grounds\n\n', '');
+            
+            // Split text into lines that fit the page width
+            const lines = doc.splitTextToSize(storyContent, pageWidth - margins.left - margins.right);
+            
+            let y = margins.top + 15;
+            let pageNumber = 1;
+            
+            for (let i = 0; i < lines.length; i++) {
+                if (y > pageHeight - margins.bottom) {
+                    doc.addPage();
+                    pageNumber++;
+                    y = margins.top;
+                }
+                
+                doc.text(lines[i], margins.left, y);
+                y += 5;
+            }
+            
+            // Save the PDF
+            const filename = 'personalized_woodland_journey.pdf';
+            doc.save(filename);
+        }
+        
+        function clearNames() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.value = '');
+            document.getElementById('preview').style.display = 'none';
+        }
+        
+        // Add enter key functionality
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    generatePDF();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
